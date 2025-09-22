@@ -1,11 +1,11 @@
 // Moving by-code.tsx to scan/code-input.tsx
 'use client';
 
-import { type FC, useState } from 'react';
+import { type FC } from 'react';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { Search, Loader } from 'lucide-react';
-import { useForm, Controller } from 'react-hook-form';
+import { useForm } from 'react-hook-form';
 import { Textarea } from '@/components/ui/textarea';
 import { httpPost } from '@/lib/http';
 
@@ -21,16 +21,16 @@ type FormData = {
   content: string;
 };
 
-const frameworks = [
-  { value: 'package.json', label: 'package.json (Node.js)', icon: '📦', disabled: false },
-  { value: 'requirements.txt', label: 'requirements.txt (Python)', icon: '🐍', disabled: false },
-  { value: 'pom.xml', label: 'pom.xml (Java)', icon: '☕', disabled: true },
-  { value: 'composer.json', label: 'composer.json (PHP)', icon: '🐘', disabled: true },
-  { value: 'gemfile', label: 'Gemfile (Ruby)', icon: '💎', disabled: true }
-];
+// const frameworks = [
+//   { value: 'package.json', label: 'package.json (Node.js)', icon: '📦', disabled: false },
+//   { value: 'requirements.txt', label: 'requirements.txt (Python)', icon: '🐍', disabled: false },
+//   { value: 'pom.xml', label: 'pom.xml (Java)', icon: '☕', disabled: true },
+//   { value: 'composer.json', label: 'composer.json (PHP)', icon: '🐘', disabled: true },
+//   { value: 'gemfile', label: 'Gemfile (Ruby)', icon: '💎', disabled: true }
+// ];
 
 const CodeInputScan: FC<ComponentProps> = ({ onScanComplete, onLoading }) => {
-  const { register, handleSubmit, formState, control } = useForm<FormData>();
+  const { register, handleSubmit, formState } = useForm<FormData>();
   const { isSubmitting } = formState;
 
   const onSubmit = handleSubmit(async (data) => {

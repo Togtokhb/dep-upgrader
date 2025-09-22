@@ -13,10 +13,6 @@ interface ScanResultsProps {
 }
 
 const ScanResults: FC<ScanResultsProps> = ({ isLoading, result }) => {
-  if (!result || isLoading) {
-    return null;
-  }
-
   const recommendations = useMemo(() => {
     if (!result) return { majorChanges: [], minorChanges: [], patchChanges: [] };
 
@@ -28,8 +24,13 @@ const ScanResults: FC<ScanResultsProps> = ({ isLoading, result }) => {
   }, [result]);
 
   const hasOutdatedDeps = useMemo(() => {
+    if (!result) return false;
     return Object.keys(result.outdated).length > 0;
   }, [result]);
+
+  if (!result || isLoading) {
+    return null;
+  }
 
   return (
     <Card className="w-full">

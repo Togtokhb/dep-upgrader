@@ -1,6 +1,6 @@
 'use client';
 
-import { type FC, type ReactNode } from 'react';
+import { type FC } from 'react';
 import Markdown from 'react-markdown';
 
 interface MarkdownRendererProps {
@@ -13,21 +13,15 @@ const MarkdownRenderer: FC<MarkdownRendererProps> = ({ children }) => {
       <div className="p-6 prose prose-sm dark:prose-invert max-w-none">
         <Markdown
           components={{
-            h1: ({ children }) => (
-              <h1 className="text-2xl font-bold mb-4 pb-2 border-b">{children}</h1>
-            ),
+            h1: ({ children }) => <h1 className="text-2xl font-bold mb-4 pb-2 border-b">{children}</h1>,
             h2: ({ children }) => (
               <h2 className="text-xl font-semibold mt-6 mb-3 text-blue-600 dark:text-blue-400">{children}</h2>
             ),
             h3: ({ children }) => (
               <h3 className="text-lg font-medium mt-4 mb-2 text-gray-800 dark:text-gray-200">{children}</h3>
             ),
-            ul: ({ children }) => (
-              <ul className="list-disc list-inside space-y-1 ml-4">{children}</ul>
-            ),
-            li: ({ children }) => (
-              <li className="text-sm text-gray-700 dark:text-gray-300">{children}</li>
-            ),
+            ul: ({ children }) => <ul className="list-disc list-inside space-y-1 ml-4">{children}</ul>,
+            li: ({ children }) => <li className="text-sm text-gray-700 dark:text-gray-300">{children}</li>,
             p: ({ children }) => (
               <p className="text-sm text-gray-600 dark:text-gray-400 mb-3 leading-relaxed">{children}</p>
             ),
@@ -39,13 +33,11 @@ const MarkdownRenderer: FC<MarkdownRendererProps> = ({ children }) => {
                 {children}
               </blockquote>
             ),
-            hr: () => (
-              <hr className="my-6 border-gray-200 dark:border-gray-700" />
-            ),
+            hr: () => <hr className="my-6 border-gray-200 dark:border-gray-700" />,
             a: ({ href, children }) => (
-              <a 
-                href={href} 
-                target="_blank" 
+              <a
+                href={href}
+                target="_blank"
                 rel="noopener noreferrer"
                 className="text-blue-600 dark:text-blue-400 hover:underline"
               >

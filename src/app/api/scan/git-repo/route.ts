@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 import { response } from '../../utils/response';
 import { git } from '../../utils/git';
 import { scanDependencies } from '../../utils/scan';
@@ -9,7 +9,7 @@ const bodySchema = z.object({
   accessToken: z.string().optional()
 });
 
-export async function POST(req: NextRequest, res: NextResponse) {
+export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
     const parseResult = bodySchema.safeParse(body);

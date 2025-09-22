@@ -1,6 +1,6 @@
 import winston from 'winston';
 
-const { combine, timestamp, errors, json, simple, colorize, prettyPrint } = winston.format;
+const { combine, timestamp, errors, json, simple, colorize } = winston.format;
 
 // Create logger instance
 const logger = winston.createLogger({
